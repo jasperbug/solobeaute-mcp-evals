@@ -1,0 +1,13 @@
+title = "solobeaute-mcp-evals"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore dependency lockfiles and example env placeholders"
+paths = [
+  '''package-lock\.json''',
+  '''\.env\.example''',
+  '''\.next/''',
+  '''node_modules/''',
+]
