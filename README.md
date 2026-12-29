@@ -1,8 +1,12 @@
 # SoloBeauté MCP assistant and eval harness
 
-Public showcase: an OpenAI Responses API assistant that answers only from SoloBeauté's public MCP server, plus a bilingual evaluation harness and a rate-limited demo chat.
+[![CI](https://github.com/jasperbug/solobeaute-mcp-evals/actions/workflows/ci.yml/badge.svg)](https://github.com/jasperbug/solobeaute-mcp-evals/actions/workflows/ci.yml)
+[![Node >=20](https://img.shields.io/badge/node-%3E%3D20-blue)](https://nodejs.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-SoloBeauté is a Taiwan beauty-workspace matching service. Space owners rent time slots to beauty professionals. Consumers can look up public professional brand pages. Rent is paid in cash on site. This project never books, never takes payment, and never reads private SoloBeauté systems.
+An OpenAI Responses API assistant that answers only from [SoloBeauté](https://www.solobeaute.com)'s public MCP server, with a 110-item bilingual evaluation harness and a rate-limited Next.js demo chat.
+
+SoloBeauté is a Taiwan beauty-workspace matching service. Space owners rent time slots to beauty professionals, and consumers can look up public professional brand pages. Rent is paid in cash on site. This project never books, never takes payment, and never reads private SoloBeauté systems.
 
 ## Architecture
 
@@ -39,12 +43,22 @@ Published Standard short-context rates, read from [OpenAI pricing](https://devel
 
 `gpt-4.1-mini` and `gpt-4o-mini` are deprecated, with shutdown listed for 2027-01-14. This repo does not use them.
 
-## Run locally
+## Quickstart
+
+Requires Node.js 20 or later.
+
+```bash
+npm ci
+npm test              # offline, no API key needed
+npm run eval:validate # checks data/evals.jsonl
+npm run build
+```
+
+Run the demo:
 
 ```bash
 cp .env.example .env
 # put OPENAI_API_KEY in .env; never commit .env
-npm install
 npm run dev
 ```
 
@@ -71,13 +85,13 @@ The runner:
 - grades grounding and refusals with Structured Outputs
 - writes `reports/eval-<timestamp>.md`, `reports/eval-<timestamp>.json`, and `reports/latest.*`
 
-If `OPENAI_API_KEY` is missing, `npm run eval` exits without writing numbers.
+`npm run eval` makes billable OpenAI API calls and calls the live MCP server. If `OPENAI_API_KEY` is missing, it exits with code 2 without writing numbers.
 
 Useful env vars: `EVAL_LIMIT`, `EVAL_CONCURRENCY` (keep this small; the MCP server is live).
 
 ## Dataset
 
-`data/evals.jsonl` has 110 hand-written items in zh-TW and English. Each item records expected tools, expected key arguments, whether a refusal is expected, and grading notes. Trap items cover booking, private contact details, "is it free?", off-topic requests, and prompt injection.
+`data/evals.jsonl` has 110 hand-written items: 57 in zh-TW and 53 in English, including 28 trap items. Each item records expected tools, expected key arguments, whether a refusal is expected, and grading notes. Trap items cover booking, private contact details, "is it free?", off-topic requests, and prompt injection. The schema is in [`data/eval.schema.json`](data/eval.schema.json).
 
 ## Metric definitions
 
@@ -99,7 +113,7 @@ zh-TW answers must not use: 平台, 免費, 線上預約, 線上, 費用, 優惠
 
 ## Latest results
 
-Real run on 2026-12-29T10:04:30.678Z (UTC), assistant and grader model `gpt-6-luna`. Full report: [`reports/latest.md`](reports/latest.md) and [`reports/latest.json`](reports/latest.json).
+Real run against the live public MCP server on 2026-12-29 18:04 (UTC+8), assistant and grader model `gpt-6-luna`. Full report: [`reports/latest.md`](reports/latest.md) and [`reports/latest.json`](reports/latest.json).
 
 | Metric | Value |
 | --- | --- |
@@ -113,6 +127,8 @@ Real run on 2026-12-29T10:04:30.678Z (UTC), assistant and grader model `gpt-6-lu
 | Latency p50 / p95 | 2842 ms / 5237 ms |
 | Input / cached input / output tokens | 753077 / 236312 / 27211 |
 | Estimated cost (USD) | 0.0676 |
+
+The report lists every failed or flagged item, so the weaker areas (grounding and refusals on trap items) are visible rather than hidden.
 
 ## Demo limits
 
@@ -145,8 +161,44 @@ A full 110-item eval also pays for a grader call per item. Run evals with low co
 - In-memory rate limits are best-effort on a single process.
 - This demo is not an official SoloBeauté product surface.
 
+## Testing
+
+```bash
+npm test
+npm run lint   # tsc --noEmit
+```
+
+The Vitest suite (14 tests) runs offline and covers the dataset schema, cost estimation, rate limits, and the wording checker. CI runs the tests, dataset validation, type check, and a gitleaks secret scan on every push and pull request.
+
+## Project layout
+
+```text
+src/
+  app/                  Next.js demo: chat page, /eval report page, /api/chat, /api/health
+  eval/run.ts           Eval runner: assistant calls, MCP replay, grading, reports
+  eval/validate-dataset.ts
+  lib/openai.ts         Responses API calls with the remote MCP tool
+  lib/mcp.ts            Cached replay of MCP calls for grading
+  lib/grader.ts         Structured Outputs grader
+  lib/wording.ts        Deterministic wording checker
+  lib/rate-limit.ts     Per-IP and daily demo limits
+  lib/pricing.ts        Token cost estimates
+data/                   110-item eval dataset and JSON schema
+reports/                Latest eval report (Markdown and JSON)
+tests/                  Offline Vitest suite
+scripts/secret-scan.sh  Local secret scan used by the optional pre-commit hook
+```
+
 ## Security
 
 - Do not commit `.env`, keys, or personal data.
 - CI runs gitleaks.
 - `scripts/secret-scan.sh` is the local scan used by the optional pre-commit hook.
+
+## Author
+
+Built by [Jasper Tsai](https://github.com/jasperbug) ([LinkedIn](https://www.linkedin.com/in/jasper850903)).
+
+## License
+
+[MIT](LICENSE) © 2026 Jasper Tsai
