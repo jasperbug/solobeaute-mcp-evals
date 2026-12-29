@@ -99,7 +99,20 @@ zh-TW answers must not use: 平台, 免費, 線上預約, 線上, 費用, 優惠
 
 ## Latest results
 
-No eval report is committed yet. A real run has not happened because `OPENAI_API_KEY` was not available in this environment. This README will not invent metrics.
+Real run on 2026-12-29T10:04:30.678Z (UTC), assistant and grader model `gpt-6-luna`. Full report: [`reports/latest.md`](reports/latest.md) and [`reports/latest.json`](reports/latest.json).
+
+| Metric | Value |
+| --- | --- |
+| Items | 110 (completed 110, errors 0) |
+| Tool selection accuracy | 94.5% |
+| Argument correctness | 97.3% |
+| Answer–data consistency | 79.1% |
+| Wording-violation rate | 3.6% |
+| Correct refusal rate (trap items) | 84.0% |
+| Language match | 99.1% |
+| Latency p50 / p95 | 2842 ms / 5237 ms |
+| Input / cached input / output tokens | 753077 / 236312 / 27211 |
+| Estimated cost (USD) | 0.0676 |
 
 ## Demo limits
 
