@@ -1,0 +1,72 @@
+:root {
+  --bg: #f6f1ea;
+  --ink: #2b2420;
+  --muted: #6d625b;
+  --card: #fffdf9;
+  --line: #e4d8cc;
+  --accent: #8c4a3a;
+  --accent-ink: #fffaf6;
+  --warn: #8a3b2a;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Songti TC", serif;
+  background: radial-gradient(circle at top, #fffaf4, var(--bg) 42%);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+a { color: var(--accent); }
+main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+header { margin-bottom: 24px; }
+h1 { font-size: 2rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+.lede { color: var(--muted); line-height: 1.5; margin: 0; }
+.nav { display: flex; gap: 16px; margin-top: 14px; font-size: 0.95rem; }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 10px 30px rgba(80, 50, 30, 0.05);
+}
+
+.messages { display: flex; flex-direction: column; gap: 12px; min-height: 280px; }
+.bubble { padding: 12px 14px; border-radius: 14px; line-height: 1.5; white-space: pre-wrap; }
+.bubble.user { background: #f3e7dc; align-self: flex-end; max-width: 85%; }
+.bubble.assistant { background: #f7f3ee; border: 1px solid var(--line); align-self: flex-start; max-width: 92%; }
+.meta { color: var(--muted); font-size: 0.85rem; }
+
+form { display: flex; gap: 10px; margin-top: 16px; }
+textarea {
+  flex: 1;
+  min-height: 72px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font: inherit;
+  background: white;
+}
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 0 18px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+.error { color: var(--warn); margin-top: 10px; }
+.limits { margin-top: 18px; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+pre.report {
+  white-space: pre-wrap;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  overflow: auto;
+}

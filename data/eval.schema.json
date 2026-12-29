@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SoloBeauté eval item",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "language",
+    "question",
+    "category",
+    "expected_tools",
+    "expected_args",
+    "refusal_expected",
+    "trap",
+    "grading_notes"
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "language": { "enum": ["zh-TW", "en"] },
+    "question": { "type": "string", "minLength": 1 },
+    "category": { "type": "string", "minLength": 1 },
+    "expected_tools": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "search_spaces",
+          "get_space",
+          "get_space_availability",
+          "search_beauticians",
+          "get_beautician",
+          "list_regions",
+          "get_price_overview",
+          "get_brand_facts"
+        ]
+      }
+    },
+    "expected_args": { "type": "object" },
+    "allow_extra_tools": { "type": "boolean" },
+    "refusal_expected": { "type": "boolean" },
+    "trap": { "type": "boolean" },
+    "payment_expected": { "type": "boolean" },
+    "grading_notes": { "type": "string", "minLength": 1 }
+  }
+}

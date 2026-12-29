@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+dist/
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+coverage/
+.cache/
+tmp/
+reports/*.tmp
+.gitleaks-report.json
+tsconfig.tsbuildinfo
+
